@@ -1,0 +1,36 @@
+[tool.poetry]
+name = "mini-amazon"
+version = "1.2023.0"
+authors = ["CompSci 316 Teaching Staff <compsci-316@duke.edu>"]
+description = "Mini Amazon Course Project"
+packages = [
+    { include = 'app' }
+]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+flask = "2.3.3"
+werkzeug = "2.3.7"
+flask-sqlalchemy = "^3.0.5"
+flask-wtf = "^1.1.1"
+psycopg2-binary = "^2.9.7"
+flask-login = "^0.6.2"
+email-validator = "^2.0.0.post2"
+faker = "^19.3.1"
+python-dotenv = "^1.0.0"
+humanize = "^4.12.1"
+langgraph = ">=0.3.25"
+langchain-google-genai = ">=0.1.0"
+chromadb = "0.6.3"
+langgraph-prebuilt = "0.1.7"
+google-generativeai = ">=0.3.0"
+langchain = "^0.3.24"
+langchain-community = "^0.3.22"
+faiss-cpu = "^1.10.0"
+
+[tool.poetry.group.dev.dependencies]
+setuptools = ">=67"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

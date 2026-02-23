@@ -1,0 +1,118 @@
+Link to Milestone 4 Video: https://youtu.be/RiDvqEiN5HI
+
+
+Cart Guru Milestone 4:
+
+    |- db                       #No updates on the in db on this milestone
+    |- app
+    |    |- cart.py             # Added the conditions to check before fulfilling the order and updates to inventory, 
+    |    |                        balance, and line item orders.
+    |    |- whishlist_2.py      # Added options to remove and add from and to wishlist across the website.
+    |    |- purchase_2.py       # Created the main functionalities to register new purchases and display them on the account html
+    |    |- _init.py          # registered the main blueprints for wishlist_2 and purchase_2
+    |    |- index.py            # Added the display of wishlist across the site.
+    |    |- models
+    |    |    |- cart.py        # Added a method to update the cart quantities from different sources
+    |    |    |- purchase_2.py  # Created the class to register the information from the address and account tables.
+    |    |    |- wishlist_2.py  # Created the class to support database operations (fetch, insert, update, delete).   
+    |    |- templates
+    |         |- cart.html      # Updated the cart.html to support images, include a view of the wishlist to add from 
+    |         |                   there and added the option to fulfill the order.
+    |         |- index.html     # Main page updated to display wishlist functionality and java for nicer displays
+    |         |- account.html   # Updated to show the purchase history of the user and have access to the detail
+    |         |- purchase_detail.html   # Display the information of a given purchase to the user
+    |         |- wishlist.html   # Shows the current items that the user like, and has a quick add to cart option available
+
+Product Guru Milestone 4:
+
+    |- db 
+    |     |- Products_2.csv           # Additional Products Added
+    |     |- Events.csv               # Additional Events Added
+    |     |- ProductCategories.csv    # Additional Categories Added              
+    |- app
+    |    |- _init.py                # Registered the main blueprints for event_routes, product_routes, category_routes and JS helper function for featured product on homepage
+    |    |- category_routes.py        # Created functionality to list categories and get product by category   
+    |    |- event_routes.py           # Created functionality to list events and get product by event
+    |    |- index.py                  # Added ability to sort prices low to high/high to low, randomly selected products for 'featured products' on homepage and pagination logic
+    |    |- product_routes.py         # Fetches product detail
+    |    |- models
+    |    |    |- category.py          # Queries for fetching categories, subcategories for each category, and corresponding products
+    |    |    |- event.py             # Queries for getting all events, and getting categoryids coresponding to each event
+    |    |    |- product_2.py         # Updated to include seller name for each product
+    |    |- templates
+    |         |- base.html            # Nav bar updated for aesthetics and ease of use 
+    |         |- categories.html      # Page listing all product categories
+    |         |- category_detail.html # Page listing a category's corresponding products  
+    |         |- event_products.html  # Page listing an event's correponding products    
+    |         |- events.html          # Page listing all events
+    |         |- index.html           # Added welcome banner, 'featured product', additional filtering and pagination
+    |         |- product_detail.html  # Page with product detail      
+    |    |- static
+    |         |- images               # Products images added and stored here
+
+
+Users Guru Milestone 4:
+
+    |- db
+    |    |- create.sql          # Contains SQL statements to create the "Accounts", "Loyalty", and "Address" tables that store information on registered accounts for our website, their total spend and loyalty status, and the address associated with each account.
+    |    |-load.sql             Contains SQL statements to load the initial data for the "Accounts", "Loyalty", and "Address" tables.
+    |    |-data
+    |       |-Accounts.csv          This dataset includes initial user accounts with hashed passwords, emails, and account-specific characteristics
+    |       |-Loyalty.csv          This dataset includes total spend, year to date spend, loyalty status, and loyalty points for each account
+    |       |-Address.csv          This dataset includes addresses for each initial user account.
+    |- app
+    |    |- accounts.py             # Defines Flask methods for logging in to the website, registering new users, and logging out after being authenticated. Also defines an account route that displays user purchases, user-authored reviews, reviews from customers if a user is a seller, and the ability to manage a user's account balance. 
+    |    |- index.py            # Main application routes (e.g., displaying products, linking to cart).
+    |    |- models
+    |    |- account.py             # Defines an Account class that contains methods for loading users, confirming email addresses exist, and returning user accounts if authenticated. Also provides a method to register new accounts as new customers and new sellers.
+    |    |- templates
+    |         |- index.html      # Frontend template for landing page, logging into the website. Displays all purchase history for the authenticated user. 
+      |         |- account.html      # Frontend template for account page. Displays account details, purchase history, account balance management form, and user reviews.
+       |         |- register.html      # Frontend template for the page that allows new users to register a new account.
+    |         |- login.html      # Frontend template for the page that users can use to log in to their account.
+
+Social Guru Milestone 4:
+
+    |- db 
+    |    |- ProductReviews.csv          # product reviews submitted by users.
+    |    |- SellerReviews.csv           # seller reviews submitted by users.
+    |- app
+    |    |- _init.py                    # Registered new blueprints for reviews, account, and product reviews functionality.
+    |    |- reviews.py                  # Functionality for submitting, viewing, and managing reviews.
+    |    |- account.py                  # Account page now includes user reviews and the ability to manage them.
+    |    |- models
+    |    |    |- review.py              # Class for managing both product and seller reviews, ensuring a user can leave only one review per product or seller and purchases are complete.
+    |    |    |- account.py             # Include method that manages user reviews.
+    |    |- templates
+    |         |- product_detail.html    # Will display product reviews and average ratings in star format, includes "Leave a Review" button.
+    |         |- account.html           # Show user’s reviews for both products and sellers, with options to add, edit, or delete them.
+    |         |- reviews.html           # List product and seller reviews, with functionality to edit or delete.
+    |         |- base.html              # Navigation updated to handle reviews management functionality.
+    |- db
+    |    |- data
+    |         |- ProductReviews.csv      # user-submitted product reviews.
+    |         |- SellerReviews.csv       # user-submitted seller reviews.
+
+Inventory/Seller Guru Milestone 4:
+
+    |- db
+    |    |- create.sql          # Contains SQL statements to create the "Inventory", "LineItem" tables that store information about available inventory QTY for each product, LineItem composition of each order
+    |    |-load.sql             Contains SQL statement to load the initial data for the above tables. 
+    |    |-data
+    |       |-Inventory.csv         This dataset includes a sample of Products, sellers of those products, QTY available and when inventory was updated. 
+    |       |-LineItem.csv          This dataset includes orders broken up by each line, fulfillment status of each line, QTY, and TimeStamps that track fulfillment. 
+    |- app
+    |    |- inventory.py             # Defines Flask methods for who can enter inventory management page(sellers), and functionality to add/remove QTY, list new products, edit listings, de-list products
+    |    |- orderfulfillment.py             # Defines Flask methods for who manage order fulfillment statuses, change them and see only specific lines associated with that seller
+    |    |- index.py            # Main application route calling inventory management & order fulfillment functions for sellers
+    |    |- models
+    |    |- inventory.py       # Defines a class that contains methods for managing inventory, seeing only products for that specific seller, editing available QTY for those products, adding new products, editing listings. 
+    |    |- order_fulfillment.py             # Defines a class that contains methods for managing order fulfillment (Check latest statuses, mark orders as in process and fulfilled)
+    |    |- templates
+    |         |- index.html      # Frontend template for landing page, logging into the website and accessing inventory management page
+    |         |- inventory.html      # Frontend template for Inventory Management Page
+    |         |- add_new_product.html      # Frontend template for Adding New Products to Inventory (a seller wants to sell something new)
+    |         |-edit_orderfulfillment.html      # Frontend template for seller to mark specific order lines as in-process or fulfilled
+    |         |-edit_product,html              # Frontend template for editing a current listings(change description, image, category, etc)
+    |         |-manage_inventory,html              # Frontend template for adding new inventory qty or removing inventory qty for a given product
+    |         |-order_fulfillment,html              # Frontend template for sellers to manage/track order fulfillment
